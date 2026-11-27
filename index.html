@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="JARVIS personal AI assistant">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>JARVIS</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">J</div><div><div class="brand-name">J.A.R.V.I.S.</div><div class="brand-sub">PERSONAL ASSISTANT</div></div></div>
+      <div class="top-actions"><span class="connection-dot" id="connectionDot"></span><span id="connectionText">DEMO MODE</span><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">SYSTEM STATUS <span id="statusText">STANDBY</span></div>
+        <div class="reactor-wrap">
+          <div class="reactor-ring ring-one"></div><div class="reactor-ring ring-two"></div>
+          <div class="reactor-core"><div class="core-inner"><span>J</span></div></div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        </div>
+        <div class="hero-title">Good day.</div>
+        <p class="hero-caption" id="greeting">All systems are ready. How may I assist you?</p>
+        <div class="status-pills"><span class="pill"><i></i> CORE ONLINE</span><span class="pill"><i></i> VOICE READY</span></div>
+      </section>
+
+      <section class="quick-grid">
+        <button class="quick-card" data-action="weather"><span class="quick-icon">☼</span><span>Weather</span><small>Local forecast</small></button>
+        <button class="quick-card" data-action="search"><span class="quick-icon">⌕</span><span>Web search</span><small>Find information</small></button>
+        <button class="quick-card" data-action="apps"><span class="quick-icon">▦</span><span>Apps</span><small>Quick launch</small></button>
+        <button class="quick-card" data-action="pc"><span class="quick-icon">⌘</span><span>PC assistant</span><small>Computer help</small></button>
+      </section>
+
+      <section class="chat-panel">
+        <div class="section-heading"><div><span class="eyebrow">COMMUNICATION CHANNEL</span><h2>Talk to JARVIS</h2></div><button class="text-btn" id="clearChat">CLEAR</button></div>
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <div class="message assistant"><div class="avatar">J</div><div class="bubble"><div class="message-label">JARVIS</div><p>Systems online. You can type a message or use the microphone. I am currently in demo mode until you connect the secure AI service.</p></div></div>
+        </div>
+        <form id="chatForm" class="composer">
+          <button type="button" class="mic-btn" id="micBtn" aria-label="Start voice input">🎙</button>
+          <input id="messageInput" autocomplete="off" placeholder="Ask JARVIS anything..." maxlength="2000">
+          <button class="send-btn" type="submit" aria-label="Send">➤</button>
+        </form>
+        <div class="composer-note" id="voiceNote">Tap the microphone and allow browser access to speak.</div>
+      </section>
+    </main>
+    <footer>JARVIS MOBILE INTERFACE <span>BUILD 1.0</span></footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><div><span class="eyebrow">CONFIGURATION</span><h2>System settings</h2></div><button class="icon-btn" id="closeSettings">✕</button></div>
+    <label class="field-label" for="apiEndpoint">Secure AI backend URL</label>
+    <input class="field" id="apiEndpoint" placeholder="https://your-worker.workers.dev">
+    <p class="help">Paste your deployed Cloudflare Worker URL. Do not paste your Groq API key here.</p>
+    <label class="toggle-row"><span><b>Conversation memory</b><small>Save chat history on this device only</small></span><input type="checkbox" id="memoryToggle" checked></label>
+    <label class="toggle-row"><span><b>Speak replies aloud</b><small>Use an available British English voice</small></span><input type="checkbox" id="speakToggle" checked></label>
+    <label class="field-label" for="voiceSelect">Available voice</label>
+    <select class="field" id="voiceSelect"><option value="">System default (English UK if available)</option></select>
+    <div class="dialog-actions"><button class="secondary-btn" id="forgetBtn">Forget saved chat</button><button class="primary-btn" id="saveSettings">Save settings</button></div>
+    <p class="help">Memory is stored in this browser's local storage. Clearing browser data also clears it.</p>
+  </dialog>
+
+  <dialog id="appsDialog">
+    <div class="dialog-head"><div><span class="eyebrow">DEVICE SHORTCUTS</span><h2>Open an app</h2></div><button class="icon-btn" data-close="appsDialog">✕</button></div>
+    <div class="app-links">
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube</a>
+      <a href="https://www.google.com/" target="_blank" rel="noopener">G Google</a>
+      <a href="https://mail.google.com/" target="_blank" rel="noopener">✉ Gmail</a>
+      <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">◉ WhatsApp Web</a>
+      <a href="https://maps.google.com/" target="_blank" rel="noopener">⌖ Maps</a>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener">✦ ChatGPT</a>
+    </div>
+    <p class="help">Android decides whether a link opens in its app or browser. This page cannot launch every installed app or change system settings.</p>
+  </dialog>
+
+  <dialog id="weatherDialog">
+    <div class="dialog-head"><div><span class="eyebrow">LIVE CONDITIONS</span><h2>Weather</h2></div><button class="icon-btn" data-close="weatherDialog">✕</button></div>
+    <label class="field-label" for="cityInput">City</label><div class="inline-form"><input class="field" id="cityInput" placeholder="e.g. Hyderabad"><button class="primary-btn" id="getWeather">Check</button></div>
+    <div id="weatherResult" class="weather-result">Enter a city to check current weather.</div>
+  </dialog>
+
+  <dialog id="searchDialog">
+    <div class="dialog-head"><div><span class="eyebrow">KNOWLEDGE SEARCH</span><h2>Search the web</h2></div><button class="icon-btn" data-close="searchDialog">✕</button></div>
+    <form id="searchForm" class="inline-form"><input class="field" id="searchInput" placeholder="Search a topic..."><button class="primary-btn">Search</button></form>
+    <div id="searchResults" class="search-results">Search results will appear here. This first version searches Wikipedia, not the entire web.</div>
+  </dialog>
+
+  <dialog id="pcDialog">
+    <div class="dialog-head"><div><span class="eyebrow">COMPANION MODE</span><h2>PC assistance</h2></div><button class="icon-btn" data-close="pcDialog">✕</button></div>
+    <p class="help">JARVIS on your phone can explain PC tasks, help troubleshoot errors and prepare commands. It cannot remotely control your PC in this version.</p>
+    <textarea class="field" id="pcTask" rows="3" placeholder="Describe the PC task or error..."></textarea>
+    <button class="primary-btn full" id="sendPcTask">Ask JARVIS for PC help</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
